@@ -234,9 +234,11 @@ cmd_issues() {
           ;;
         search)
           local query_part
-          for query_part in "${REMAINING_ARGUMENTS[@]}"; do
-            jql="${jql:+${jql} }${query_part}"
-          done
+          if [[ ${#REMAINING_ARGUMENTS[@]} -gt 0 ]]; then
+            for query_part in "${REMAINING_ARGUMENTS[@]}"; do
+              jql="${jql:+${jql} }${query_part}"
+            done
+          fi
           [[ -n "${jql}" ]] || die "issues search requires a JQL expression (try: $(basename "$0") issues search 'project = PROJ')"
           ;;
       esac

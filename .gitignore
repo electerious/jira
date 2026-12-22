@@ -4,6 +4,7 @@
 **/.LSOverride
 **/.idea/
 **/Icon?
+**/Icon
 
 # External disk files
 **/.Spotlight-V100

@@ -1,0 +1,13 @@
+{
+  "issues": [
+    {
+      "key": "DEMO-1",
+      "fields": {
+        "summary": "Example task",
+        "issuetype": { "name": "Task" },
+        "status": { "name": "Open" },
+        "duedate": "2026-01-15"
+      }
+    }
+  ]
+}

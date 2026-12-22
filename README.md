@@ -220,6 +220,16 @@ for script in bin/jira lib/*.sh; do
 done
 ```
 
+Run the regression tests with Bats and jq installed:
+
+```bash
+brew install bats-core jq
+bats tests/
+```
+
+The tests use local Jira response fixtures and a mocked browser opener.
+
+
 ## Troubleshooting
 
 **Credentials file not found**

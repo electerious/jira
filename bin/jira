@@ -63,19 +63,19 @@ EOF
 }
 
 # Resolve symlinks so the library can be found when the CLI is on PATH.
-JIRA_SOURCE="${BASH_SOURCE[0]}"
-while [[ -L "${JIRA_SOURCE}" ]]; do
-  JIRA_SOURCE_DIR="$(cd -P "$(dirname "${JIRA_SOURCE}")" && pwd)"
-  JIRA_SOURCE="$(readlink "${JIRA_SOURCE}")"
-  [[ "${JIRA_SOURCE}" != /* ]] && JIRA_SOURCE="${JIRA_SOURCE_DIR}/${JIRA_SOURCE}"
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "${SOURCE}" ]]; do
+  DIR="$(cd -P "$(dirname "${SOURCE}")" && pwd)"
+  SOURCE="$(readlink "${SOURCE}")"
+  [[ "${SOURCE}" != /* ]] && SOURCE="${DIR}/${SOURCE}"
 done
-JIRA_SCRIPT_DIR="$(cd -P "$(dirname "${JIRA_SOURCE}")" && pwd)"
-JIRA_PROJECT_ROOT="${JIRA_SCRIPT_DIR}/.."
+SCRIPT_DIR="$(cd -P "$(dirname "${SOURCE}")" && pwd)"
+LIB_DIR="${SCRIPT_DIR}/../lib"
 
-source "${JIRA_PROJECT_ROOT}/lib/common.sh"
-source "${JIRA_PROJECT_ROOT}/lib/issues.sh"
-source "${JIRA_PROJECT_ROOT}/lib/issue-info.sh"
-source "${JIRA_PROJECT_ROOT}/lib/issue-commands.sh"
+source "${LIB_DIR}/common.sh"
+source "${LIB_DIR}/issues.sh"
+source "${LIB_DIR}/issue-info.sh"
+source "${LIB_DIR}/issue-commands.sh"
 
 main() {
   [[ $# -gt 0 ]] || { show_help >&2; exit 1; }

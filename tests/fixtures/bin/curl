@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+printf '%s\n' "$@" > "${JIRA_TEST_CURL_LOG}"
+cat "${JIRA_TEST_RESPONSE_FILE}"
+printf '\n%s' "${JIRA_TEST_HTTP_STATUS}"

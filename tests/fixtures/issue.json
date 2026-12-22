@@ -1,0 +1,7 @@
+{
+  "key": "DEMO-1",
+  "fields": {
+    "summary": "Example task",
+    "status": { "name": "Open" }
+  }
+}
